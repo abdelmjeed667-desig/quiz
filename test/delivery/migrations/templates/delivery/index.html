@@ -1,0 +1,20 @@
+<h1>Delivery List</h1>
+
+<a href="{% url 'add_delivery' %}">Add Delivery</a>
+
+<hr>
+
+{% for d in deliveries %}
+
+<p>Name: {{ d.name }}</p>
+<p>Number: {{ d.number }}</p>
+<p>Address: {{ d.address }}</p>
+<p>Phone: {{ d.phone }}</p>
+<p>Notes: {{ d.notes }}</p>
+
+<a href="{% url 'update_delivery' d.id %}">Edit</a>
+<a href="{% url 'delete_delivery' d.id %}">Delete</a>
+
+<hr>
+
+{% endfor %}
